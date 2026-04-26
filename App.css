@@ -1,0 +1,251 @@
+/* ================= FONDO AGUA EN MOVIMIENTO ================= */
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: linear-gradient(135deg, #e0f7fa, #e8f5e9);
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* CAPA ANIMADA DE AGUA */
+body::before {
+  content: "";
+  position: fixed;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+
+  background: radial-gradient(
+      circle at 30% 30%,
+      rgba(0, 188, 212, 0.15),
+      transparent 40%
+    ),
+    radial-gradient(circle at 70% 60%, rgba(76, 175, 80, 0.15), transparent 40%),
+    radial-gradient(circle at 50% 50%, rgba(0, 150, 136, 0.1), transparent 50%);
+
+  animation: waterMove 12s linear infinite;
+  z-index: -1;
+}
+
+@keyframes waterMove {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate(-5%, -3%) rotate(180deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(360deg);
+  }
+}
+
+/* ================= CONTENEDOR GENERAL ================= */
+
+.container {
+  max-width: 420px;
+  margin: auto;
+  padding: 20px;
+  font-family: "Segoe UI", sans-serif;
+}
+
+/* CENTRAR */
+.center {
+  text-align: center;
+}
+
+/* ================= TITULO ECO ================= */
+
+.logo {
+  font-size: 36px;
+  margin-bottom: 20px;
+  font-weight: 800;
+  text-align: center;
+
+  color: #2ec4b6;
+
+  -webkit-text-stroke: 0.8px white;
+  text-stroke: 0.8px white;
+
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.15);
+}
+
+/* ================= BOTONES ================= */
+
+.btn {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 12px;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.95;
+}
+
+/* COLORES BOTONES */
+.green {
+  background: #4caf50;
+}
+.blue {
+  background: #2196f3;
+}
+.orange {
+  background: #ff9800;
+}
+.purple {
+  background: #9c27b0;
+}
+.teal {
+  background: #009688;
+}
+.gray {
+  background: #607d8b;
+}
+
+.white {
+  background: #e0e0e0;
+  color: #000;
+}
+
+.black {
+  background: #424242;
+}
+
+/* BOTÓN GRANDE */
+.big {
+  font-size: 18px;
+}
+
+/* ================= TARJETAS ================= */
+
+.card {
+  background: #ffffff;
+  padding: 15px;
+  border-radius: 12px;
+  margin: 10px 0;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: scale(1.02);
+}
+
+/* ================= IMAGENES ================= */
+
+.img-card img {
+  width: 90px;
+  display: block;
+  margin: 0 auto 10px;
+}
+
+.img-card h4 {
+  text-align: center;
+  margin-bottom: 5px;
+}
+
+.img-card p {
+  text-align: center;
+  font-size: 14px;
+  color: #444;
+}
+
+/* ================= INPUT ================= */
+
+.input {
+  width: 100%;
+  padding: 10px;
+  margin: 10px 0;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+/* ================= MAPA ================= */
+
+.mapa-container {
+  position: relative;
+  margin-top: 10px;
+}
+
+.mapa-img {
+  width: 100%;
+  border-radius: 12px;
+}
+
+/* PUNTOS */
+.punto {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  position: absolute;
+  cursor: pointer;
+  animation: pulso 1.5s infinite;
+}
+
+.rojo {
+  background: red;
+}
+.azul {
+  background: blue;
+}
+.verde {
+  background: green;
+}
+.amarillo {
+  background: gold;
+}
+
+@keyframes pulso {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.7;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+/* ================= TEST ================= */
+
+.img-test {
+  width: 120px;
+  margin: 15px 0;
+}
+
+/* BARRA */
+.barra {
+  width: 100%;
+  height: 10px;
+  background: #ddd;
+  border-radius: 10px;
+  margin-bottom: 15px;
+}
+
+.progreso {
+  height: 10px;
+  background: #4caf50;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+/* TEXTO */
+p {
+  font-size: 14px;
+}
